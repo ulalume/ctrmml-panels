@@ -1,0 +1,103 @@
+/* Help Panel */
+.help-panel {
+  display: flex;
+  flex-direction: column-reverse;
+  height: 100%;
+}
+
+.help-panel.layout-row {
+  flex-direction: row;
+}
+
+/* Command list (visually bottom in stacked, left in row) */
+.help-panel-list {
+  overflow-y: auto;
+  flex: 2.5;
+  border-top: 1px solid var(--border);
+  padding: 0 0 24px;
+}
+
+.layout-row .help-panel-list {
+  border-top: none;
+  border-right: 1px solid var(--border);
+  flex: none;
+}
+
+/* Section headers */
+.help-panel-section {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 12px;
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  letter-spacing: 0.3px;
+  user-select: none;
+  background: var(--bg-sidebar);
+}
+
+.help-panel-section:not(:first-child) {
+  margin-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.help-panel-item {
+  padding: 3px 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.help-panel-item:hover,
+.help-panel-item.active {
+  color: var(--text-primary);
+}
+
+.help-panel-manual {
+  margin-top: 6px;
+  padding: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* Detail area (visually top in stacked, right in row) */
+.help-panel-detail {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+.help-panel-detail-label {
+  font-family: var(--font-code);
+  font-size: var(--font-size-lg);
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+.help-panel-detail-doc {
+  color: var(--text-secondary);
+  font-family: var(--font-code);
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.help-panel-detail.is-empty {
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.help-panel-detail.is-empty p + p {
+  margin-top: 8px;
+}
+
+.help-panel-detail.is-empty .codicon {
+  vertical-align: middle;
+}
+
+.help-panel-detail.is-empty a {
+  color: var(--accent);
+}
+
+.help-panel-detail-tutorials {
+  margin-top: 16px;
+}

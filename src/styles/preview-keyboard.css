@@ -1,0 +1,161 @@
+.preview-keyboard {
+  flex-shrink: 0;
+  background: var(--bg-sidebar);
+  border-top: 1px solid var(--border);
+  user-select: none;
+  touch-action: none;
+}
+
+.preview-keyboard *:focus {
+  outline: none;
+}
+
+.pk-toolbar {
+  padding: 2px 4px;
+  gap: 4px;
+}
+
+.pk-octave-input,
+.pk-layout-select,
+.pk-psg-mode-select {
+  font-size: 11px;
+  padding: 1px 2px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.pk-toolbar-label {
+  font-size: 10px;
+  color: var(--text-secondary);
+  margin-left: 4px;
+}
+
+.pk-op-toggles {
+  gap: 1px;
+  margin-right: 4px;
+}
+
+.pk-op-toggle {
+  font-size: 10px;
+  font-family: var(--font-code);
+  line-height: 1;
+  min-width: 18px;
+  padding: 2px 0;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0.5;
+}
+
+.pk-op-toggle.active {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+  opacity: 1;
+}
+
+.pk-psg-mode-select {
+  font-size: 10px;
+}
+
+.pk-toolbar > .row,
+.pk-layout-select,
+.pk-psg-mode-select {
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+/* Dimmed until the keys are the ones a keystroke would reach */
+.pk-keys-wrap {
+  position: relative;
+  height: 60px;
+  padding: 0 4px 4px;
+  outline: none;
+  opacity: 0.5;
+  transition: opacity 120ms ease;
+}
+
+.preview-keyboard.focused .pk-keys-wrap {
+  opacity: 1;
+}
+
+.pk-white-keys {
+  display: flex;
+  height: 100%;
+  position: relative;
+}
+
+.pk-key.pk-white {
+  flex: 1;
+  background: var(--pk-white);
+  border-radius: 0 0 3px 3px;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  border: 0.5px solid var(--border);
+}
+
+.pk-key.pk-white:hover {
+  background: var(--pk-white-hover);
+}
+
+.pk-black-keys {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 55%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.pk-key.pk-black {
+  /* Width and place set per key, from the number of white keys. */
+  background: var(--pk-black);
+  border-radius: 0 0 2px 2px;
+  cursor: pointer;
+  pointer-events: auto;
+  position: absolute;
+  height: 100%;
+}
+
+.pk-key.pk-black:hover {
+  background: var(--pk-black-hover);
+}
+
+.pk-key.pk-white.active,
+.pk-key.pk-black.active {
+  background: var(--accent);
+}
+
+/* Key labels — hidden by default, shown on focus */
+.pk-label {
+  display: none;
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.pk-key.pk-white .pk-label {
+  color: var(--pk-label-white);
+}
+
+.pk-key.pk-black .pk-label {
+  color: var(--pk-label-black);
+  bottom: auto;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.preview-keyboard.focused .pk-label {
+  display: block;
+}

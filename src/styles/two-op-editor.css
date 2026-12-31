@@ -1,0 +1,21 @@
+/* 2op Instrument Editor Panel */
+.two-op-container {
+  padding: 16px 12px;
+}
+
+.two-op-content {
+  gap: 8px;
+}
+
+.two-op-row {
+  gap: 8px;
+}
+
+.two-op-row > span {
+  min-width: 64px;
+}
+
+.two-op-sliders {
+  gap: 6px;
+  margin-top: 8px;
+}

@@ -1,0 +1,280 @@
+/* Note-onset animations. The duration is NOTE_ANIMATION_MS in
+   ui/note-animation.ts. */
+:root {
+  --mml-note-anim-duration: 280ms;
+}
+
+/* Spring motion (reusable — used by both input pulse and playback onset) */
+@keyframes mml-note-spring-anim {
+  0% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(1px);
+  } /* pressed down */
+  65% {
+    transform: translateY(-1px);
+  } /* rebound overshoot */
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Piano roll */
+.piano-roll-container {
+  overflow: hidden;
+  position: relative;
+  background: var(--piano-roll-panel-bg);
+}
+
+.piano-roll-legend {
+  display: flex;
+  flex: 1;
+  align-self: stretch;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 0 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  user-select: none;
+}
+
+.piano-roll-legend.compact .ch-desc {
+  display: none;
+}
+
+.piano-roll-ch-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding: 0 2px;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  background: none;
+  color: var(--text-muted);
+  opacity: 0.4;
+  font-size: var(--font-size-sm);
+  line-height: 18px;
+}
+
+.piano-roll-ch-btn.active {
+  opacity: 1;
+  color: var(--text-secondary);
+}
+
+.piano-roll-ch-btn:hover {
+  opacity: 0.7;
+}
+
+.piano-roll-ch-btn.active:hover {
+  opacity: 0.85;
+}
+
+.piano-roll-ch-btn .ch-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  background: var(--text-muted);
+  color: var(--bg-toolbar);
+  flex-shrink: 0;
+}
+
+.piano-roll-ch-btn.active .ch-letter {
+  background: var(--ch-color);
+}
+
+.piano-roll-ch-btn.playing .ch-letter {
+  filter: brightness(1.3);
+  box-shadow: 0 0 4px var(--ch-color);
+}
+
+.piano-roll-ch-btn.attack .ch-letter {
+  filter: brightness(2.5);
+  box-shadow: 0 0 10px var(--ch-color);
+  transition: none;
+}
+
+.piano-roll-ch-btn.playing:not(.attack) .ch-letter {
+  transition:
+    filter 0.07s ease-out,
+    box-shadow 0.07s ease-out;
+}
+
+.piano-roll-ch-btn .ch-desc {
+  font-style: italic;
+}
+
+.piano-roll-viewport {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+  transition: opacity 0.15s ease-out;
+}
+
+/* Lengths come from piano-roll.ts: --tick, --ticks and --total-ticks in ticks,
+   --row (from the top) and --rows in rows, --x-scale and --y-scale in pixels
+   per tick and per row. */
+.piano-roll-sizer {
+  position: relative;
+  /* Browsers stop laying out boxes at about 33 million pixels. */
+  width: min(
+    var(--key-width) + var(--total-ticks) * var(--x-scale),
+    16000000px
+  );
+  height: calc(var(--rows) * var(--y-scale));
+}
+
+.piano-roll-grid {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.piano-roll-notes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  /* A compositing layer: Safari does not paint the notes without one. */
+  transform: translateZ(0);
+  pointer-events: none;
+}
+
+.piano-roll-note,
+.piano-roll-cursor,
+.piano-roll-edit-cursor,
+.piano-roll-loop-marker {
+  position: absolute;
+  left: calc(var(--key-width) + var(--tick) * var(--x-scale));
+  pointer-events: none;
+}
+
+.piano-roll-note {
+  top: calc(var(--row) * var(--y-scale));
+  width: max(1px, var(--ticks) * var(--x-scale));
+  height: calc(var(--y-scale) - 1px);
+  z-index: 1;
+  border-radius: 9999px;
+  transform-origin: top center;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.piano-roll-note.repeat {
+  opacity: 0.5;
+}
+
+.piano-roll-note.playing {
+  filter: brightness(1.8);
+  z-index: 2;
+  box-shadow: 0 0 4px currentColor;
+  animation: mml-note-spring-anim var(--mml-note-anim-duration) ease-out;
+}
+
+.piano-roll-note.attack {
+  filter: brightness(2.6);
+  z-index: 3;
+  box-shadow: 0 0 12px currentColor;
+  transition: none;
+}
+
+.piano-roll-note.playing:not(.attack) {
+  transition:
+    filter 0.12s ease-out,
+    box-shadow 0.12s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piano-roll-note.playing {
+    animation: none;
+  }
+}
+
+.piano-roll-cursor {
+  top: 0;
+  bottom: 0;
+  /* Moved without layout, and not in whole pixels. */
+  left: var(--key-width);
+  transform: translateX(calc(var(--tick) * var(--x-scale)));
+  will-change: transform;
+  width: 2px;
+  background: var(--piano-roll-cursor);
+  box-shadow: 0 0 6px var(--piano-roll-cursor-glow);
+  z-index: 3;
+}
+
+.piano-roll-edit-cursor {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  border-left: 1px dashed var(--piano-roll-edit-cursor);
+  box-shadow: 0 0 4px var(--piano-roll-edit-cursor-glow);
+  z-index: 2;
+  opacity: 0.95;
+}
+
+.piano-roll-loop-marker {
+  top: calc(var(--row) * var(--y-scale));
+  height: calc(var(--rows) * var(--y-scale));
+  z-index: 1;
+}
+
+.piano-roll-loop-marker.loop-start {
+  border-left: 1.5px solid;
+}
+
+.piano-roll-loop-marker.loop-end {
+  border-left: 1.5px dashed;
+}
+
+.piano-roll-loop-label {
+  position: absolute;
+  top: -14px;
+  display: block;
+  font: 10px sans-serif;
+  white-space: nowrap;
+  padding: 1px 3px;
+  opacity: 0.8;
+  line-height: 12px;
+}
+
+.piano-roll-loop-marker.loop-end .piano-roll-loop-label {
+  transform: translateX(-100%);
+}
+
+.piano-roll-follow-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 4;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 4px;
+  background: var(--bg-toolbar);
+  color: var(--piano-roll-cursor);
+  cursor: pointer;
+  opacity: 0.8;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.piano-roll-follow-btn:hover {
+  opacity: 1;
+  background: var(--accent);
+}
+
+.piano-roll-empty {
+  position: absolute;
+  inset: 0;
+  color: var(--piano-roll-empty-text);
+  font: 13px sans-serif;
+  pointer-events: none;
+}

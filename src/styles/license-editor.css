@@ -1,0 +1,73 @@
+/* License Editor Panel */
+.license-editor-container {
+  padding: 12px;
+  gap: 12px;
+  overflow-y: auto;
+  height: 100%;
+}
+
+.license-editor-fieldset {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px 12px 12px;
+}
+
+.license-editor-fieldset legend {
+  font-size: var(--font-size-sm);
+  padding: 0 4px;
+  letter-spacing: 0.3px;
+}
+
+/* Radio & checkbox rows */
+.license-editor-radio,
+.license-editor-checkbox {
+  gap: 6px;
+  padding: 3px 0;
+  cursor: pointer;
+  color: var(--text-secondary);
+  user-select: none;
+}
+
+.license-editor-radio:hover,
+.license-editor-checkbox:hover {
+  color: var(--text-primary);
+}
+
+/* CC sub-options indented */
+.license-editor-cc-options {
+  margin-left: 20px;
+  gap: 1px;
+}
+
+/* Other license free-text input */
+.license-editor-other-input {
+  margin-left: 20px;
+  margin-top: 4px;
+  width: calc(100% - 20px);
+}
+
+/* Text inputs */
+.license-editor-text-row {
+  gap: 8px;
+  padding: 3px 0;
+}
+
+.license-editor-text-label {
+  flex: 0 0 auto;
+  min-width: 80px;
+  font-size: var(--font-size-sm);
+}
+
+.license-editor-text-input {
+  flex: 1;
+  min-width: 0;
+  padding: 3px 6px;
+  font-family: var(--font-code);
+  border-radius: 3px;
+}
+
+/* License preview */
+.license-editor-preview {
+  margin-top: 6px;
+}

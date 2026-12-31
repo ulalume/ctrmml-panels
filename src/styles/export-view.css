@@ -1,0 +1,182 @@
+.export-view .segmented label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.export-songs {
+  --row-height: 27px;
+  position: relative;
+  /* The borders, and up to 10.5 rows */
+  height: calc(2px + min(var(--rows), 10.5) * var(--row-height));
+  margin-top: 14px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-primary);
+}
+
+.export-row {
+  --indent: calc(10px + var(--depth) * 16px);
+  gap: 8px;
+  padding-left: var(--indent);
+}
+
+.export-label {
+  flex: 1;
+  min-width: 0;
+  height: var(--row-height);
+  gap: 8px;
+  padding-right: 10px;
+  cursor: pointer;
+}
+
+/* All files */
+.export-songs > * > .export-row {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-primary);
+}
+
+/* The room of the fold button */
+.export-song > .export-row {
+  padding-left: calc(var(--indent) + 24px);
+}
+
+.export-row:hover {
+  background: var(--bg-hover);
+}
+
+.export-row .pane-icon-btn {
+  padding: 0;
+}
+
+.export-folder.folded > :not(.export-row) {
+  display: none;
+}
+
+.export-folder.folded > .export-row .codicon {
+  transform: rotate(-90deg);
+}
+
+.export-song:has(input:not(:checked)) .export-label > span {
+  opacity: 0.6;
+}
+
+.export-name {
+  flex: 1;
+}
+
+.export-info {
+  flex: 0 0 auto;
+  max-width: 60%;
+  font-size: var(--font-size-sm);
+}
+
+.export-song.failed .export-info,
+.export-problem {
+  color: var(--danger);
+}
+
+.export-song.warned .export-info {
+  color: var(--warning);
+}
+
+.export-song .export-info .codicon {
+  margin-right: 6px;
+  font-size: var(--font-size-lg);
+  line-height: 1;
+  vertical-align: text-bottom;
+}
+
+.export-total {
+  gap: 10px;
+  margin: 14px 0 8px;
+}
+
+.export-total strong {
+  margin-left: auto;
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+}
+
+.export-total .muted {
+  font-size: var(--font-size-sm);
+}
+
+.export-bar {
+  display: flex;
+  gap: 1px;
+  height: 6px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.export-bar > span {
+  flex-basis: 0;
+}
+
+/* The bar and the most parts that a format has */
+.export-details {
+  min-height: calc(6px + 8px + 4lh + 3 * 4px);
+  font-size: var(--font-size-sm);
+}
+
+.export-parts {
+  gap: 4px;
+}
+
+.export-part {
+  height: 1lh;
+  gap: 8px;
+}
+
+.export-part i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.export-part-detail {
+  flex: 1;
+  min-width: 0;
+}
+
+.export-view .song {
+  background: var(--accent);
+}
+
+.export-view .pcm {
+  background: var(--track-psg1);
+}
+
+.export-view .driver {
+  background: color-mix(in srgb, var(--text-muted) 45%, transparent);
+}
+
+.export-view .rest {
+  background: var(--border);
+}
+
+.export-uncheck {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .export-view .segmented label {
+    padding-inline: 6px;
+  }
+
+  .export-view > .segmented label {
+    flex: 1 1 auto;
+  }
+}

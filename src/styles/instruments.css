@@ -1,0 +1,102 @@
+.instruments-view {
+  min-height: 100%;
+}
+
+.instruments-view > .fm-editor-container,
+.instruments-view > .psg-editor-container,
+.instruments-view > .pcm-editor-container,
+.instruments-view > .two-op-container {
+  flex: 1;
+}
+
+.instrument-picker {
+  gap: 8px;
+  padding: 10px 12px 0;
+}
+
+.instrument-row {
+  gap: 4px;
+}
+
+.instrument-select {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+.instrument-actions {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.instrument-actions .segmented {
+  flex-wrap: wrap;
+}
+
+.instrument-actions .segmented label {
+  padding: 3px 10px;
+}
+
+.instrument-btn {
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: none;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.instrument-btn:hover {
+  background: var(--bg-hover);
+}
+
+.instrument-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.instrument-empty {
+  padding: 24px 0;
+  text-align: center;
+}
+
+.file-picker {
+  width: 320px;
+  padding: 8px;
+}
+
+.file-picker-field {
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 4px;
+}
+
+.file-picker-list {
+  max-height: 300px;
+  margin-top: 6px;
+  overflow-y: auto;
+}
+
+.file-picker-item {
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.file-picker-name {
+  flex: 0 1 auto;
+}
+
+.file-picker-from {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: var(--font-size-sm);
+  text-align: right;
+}
+
+.file-picker-message {
+  align-items: center;
+  gap: 12px;
+  padding: 16px 8px;
+}

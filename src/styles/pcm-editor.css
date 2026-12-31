@@ -1,0 +1,98 @@
+/* PCM Instrument Editor Panel */
+.pcm-editor-container {
+  gap: 4px;
+  padding: 16px 12px;
+}
+
+.pcm-editor-info {
+  font-size: var(--font-size-sm);
+}
+
+.pcm-editor-info.pcm-editor-problem {
+  color: var(--danger);
+}
+
+.pcm-editor-content {
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.pcm-editor-wave {
+  position: relative;
+  cursor: ew-resize;
+  /* A drag by touch must not scroll the panel instead. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pcm-editor-wave.read-only {
+  cursor: default;
+}
+
+.pcm-editor-picture {
+  height: 100%;
+}
+
+.pcm-editor-start {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+/* The part that is left out */
+.pcm-editor-start::before {
+  content: "";
+  position: absolute;
+  inset: 0 100% 0 -2000px;
+  background: color-mix(in srgb, var(--bg-primary) 75%, transparent);
+}
+
+.pcm-editor-start::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 5px solid transparent;
+  border-top-color: var(--accent);
+  border-left-color: var(--accent);
+}
+
+.pcm-editor-row label {
+  min-width: 42px;
+}
+
+.pcm-editor-space {
+  flex: 1;
+}
+
+.pcm-editor-number {
+  flex: 0 1 72px;
+  min-width: 48px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  text-align: right;
+  appearance: textfield;
+}
+
+.pcm-editor-number::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.pcm-editor-row {
+  gap: 8px;
+}
+
+.pcm-editor-unit {
+  flex: 0 1 50px;
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+}
+
+.pcm-editor-note {
+  font-size: var(--font-size-sm);
+  text-align: right;
+}

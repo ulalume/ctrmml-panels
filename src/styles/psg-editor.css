@@ -1,0 +1,139 @@
+/* PSG Envelope Editor Panel */
+.psg-editor-container {
+  padding: 16px 12px;
+}
+
+.psg-editor-empty {
+  height: 100%;
+}
+
+.psg-editor-content {
+  gap: 12px;
+}
+
+/* The graph */
+.psg-graph {
+  display: block;
+  width: 100%;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  /* A point dragged by touch must not scroll the panel instead. */
+  touch-action: none;
+}
+
+.psg-graph text {
+  fill: var(--text-muted);
+  font-size: 10px;
+}
+
+.psg-graph-plot {
+  fill: var(--bg-primary);
+  stroke: var(--border);
+}
+
+.psg-graph:focus .psg-graph-plot {
+  stroke: var(--accent);
+}
+
+.psg-graph-grid {
+  stroke: var(--border);
+}
+
+.psg-graph-line {
+  fill: none;
+  stroke: var(--text-secondary);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.psg-graph-line.later {
+  opacity: 0.35;
+}
+
+.psg-graph-line.held {
+  stroke-dasharray: 2 5;
+}
+
+.psg-graph-key-off {
+  stroke: var(--warning);
+  stroke-dasharray: 4 4;
+}
+
+.psg-graph-loop {
+  fill: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.psg-graph-loop-bar {
+  stroke: var(--accent);
+  stroke-width: 2px;
+}
+
+.psg-graph-loop-flag {
+  fill: var(--accent);
+}
+
+.psg-graph .psg-graph-loop-text {
+  fill: var(--bg-primary);
+}
+
+.psg-graph-point {
+  fill: var(--accent);
+  stroke: var(--bg-primary);
+  stroke-width: 2px;
+}
+
+.psg-graph-point.step {
+  fill: var(--bg-primary);
+  stroke: var(--accent);
+}
+
+.psg-graph-preview {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5px;
+  stroke-dasharray: 3 2;
+}
+
+/* The definition */
+.psg-editor-field {
+  gap: 8px;
+  padding: 0 8px;
+  border-radius: 4px;
+}
+
+.psg-editor-field:focus-within {
+  border-color: var(--accent);
+}
+
+.psg-editor-field.invalid {
+  border-color: var(--danger);
+}
+
+.psg-editor-field span {
+  white-space: nowrap;
+}
+
+.psg-editor-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+}
+
+.psg-editor-revert {
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.psg-editor-problem {
+  min-height: 18px;
+  margin-top: 4px;
+  color: var(--danger);
+  font-size: var(--font-size-sm);
+}

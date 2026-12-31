@@ -1,0 +1,191 @@
+/* The variables that the styles here and the canvases use. */
+:root {
+  --font-ui: "IBM Plex Mono", monospace;
+  --font-code: "IBM Plex Mono", "codicon", monospace;
+  --font-size-sm: 12px;
+  --font-size-base: 12px;
+  --font-size-lg: 14px;
+  --bg-primary: #000;
+  --bg-sidebar: #000;
+  --bg-toolbar: #000;
+  --bg-dialog: #0d0d13;
+  --bg-hover: #313244;
+  --bg-active: #2a2b3ddd;
+  --bg-preview-card: #8280b744;
+  --text-primary: #d6d9e3;
+  --text-secondary: #d6d9e3;
+  --text-muted: #6c7086;
+  --accent: #008eff;
+  --border: #2a2b3ddd;
+  --warning: #f9e2af;
+  --danger: #ff595f;
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --backdrop-color: rgba(0, 0, 0, 0.5);
+
+  /* Preview keyboard */
+  --pk-white: #e8e8e8;
+  --pk-white-hover: #d0d0d0;
+  --pk-black: #333;
+  --pk-black-hover: #555;
+  --pk-label-white: #555;
+  --pk-label-black: #ccc;
+
+  --fm-carrier: #b5cea8;
+
+  --piano-roll-panel-bg: #000000;
+  --piano-roll-grid-bg: #000000;
+  --piano-roll-grid-line-beat: rgba(255, 255, 255, 0.12);
+  --piano-roll-grid-line-measure: rgba(255, 255, 255, 0.22);
+  --piano-roll-pitch-line-c: rgba(255, 255, 255, 0.15);
+  --piano-roll-pitch-line: rgba(255, 255, 255, 0.04);
+  --piano-roll-key-label-text: #8a9bd866;
+  --piano-roll-white-key-overlay: #2a2b3d66;
+  --piano-roll-black-key-overlay: transparent;
+  --piano-roll-edit-cursor: #008eff;
+  --piano-roll-edit-cursor-glow: #008eff66;
+  --piano-roll-cursor: rgba(255, 200, 50, 0.9);
+  --piano-roll-cursor-glow: rgba(255, 200, 50, 0.6);
+  --piano-roll-empty-text: #666666;
+
+  --fm-slider-color: #2a2b3ddd;
+
+  --track-fm1: hsla(7, 100%, 55%, 1);
+  --track-fm2: hsla(32, 100%, 55%, 1);
+  --track-fm3: hsla(60, 87%, 60%, 1);
+  --track-fm4: hsla(111, 70%, 55%, 1);
+  --track-fm5: hsla(208, 80%, 60%, 1);
+  --track-fm6: hsla(255, 70%, 60%, 1);
+  --track-psg1: hsla(320, 70%, 65%, 1);
+  --track-psg2: hsla(320, 70%, 60%, 1);
+  --track-psg3: hsla(320, 70%, 55%, 1);
+  --track-noise: hsla(0, 0%, 65%, 1);
+  --track-pcm2: hsla(255, 70%, 55%, 1);
+  --track-pcm3: hsla(255, 70%, 45%, 1);
+  --track-fm3a: hsla(65, 87%, 45%, 1);
+  --track-fm3b: hsla(70, 87%, 40%, 1);
+  --track-fm3c: hsla(75, 87%, 30%, 1);
+  --track-fm3d: hsla(60, 87%, 60%, 1);
+}
+
+/* Catppuccin Latte */
+[data-theme="light"] {
+  --bg-primary: #eff1f5;
+  --bg-sidebar: #e6e9ef;
+  --bg-toolbar: #dce0e8;
+  --bg-dialog: #e6e9ef;
+  --bg-hover: #ccd0da;
+  --bg-active: #bcc0cccc;
+  --bg-preview-card: #eff1f5;
+  --text-primary: #000000;
+  --text-secondary: #000000;
+  --text-muted: #9ca0b0;
+  --accent: #115bf1;
+  --border: #ccd0dacc;
+  --warning: #df8e1d;
+  --danger: #d20f39;
+  --shadow-color: rgba(0, 0, 0, 0.12);
+  --backdrop-color: rgba(0, 0, 0, 0.3);
+
+  --pk-white: #fff;
+  --pk-white-hover: #eee;
+  --pk-black: #444551;
+  --pk-black-hover: #444;
+  --pk-label-white: #666;
+  --pk-label-black: #bbb;
+
+  --piano-roll-panel-bg: #eff1f5;
+  --piano-roll-grid-bg: #e6e9ef;
+  --piano-roll-grid-line-beat: rgba(76, 79, 105, 0.12);
+  --piano-roll-grid-line-measure: rgba(76, 79, 105, 0.22);
+  --piano-roll-pitch-line-c: rgba(76, 79, 105, 0.14);
+  --piano-roll-pitch-line: rgba(76, 79, 105, 0.04);
+  --piano-roll-key-label-text: #44455166;
+  --piano-roll-white-key-overlay: transparent;
+  --piano-roll-black-key-overlay: #ccd0da66;
+  --piano-roll-cursor: rgba(223, 142, 29, 0.9);
+  --piano-roll-cursor-glow: rgba(223, 142, 29, 0.6);
+  --piano-roll-empty-text: #9ca0b0;
+
+  --fm-carrier: #40a02b;
+  --fm-slider-color: #ccd0dadd;
+
+  --track-fm1: hsla(7, 80%, 45%, 1);
+  --track-fm2: hsla(34, 90%, 40%, 1);
+  --track-fm3: hsla(60, 100%, 25%, 1);
+  --track-fm4: hsla(111, 80%, 30%, 1);
+  --track-fm5: hsla(217, 82%, 45%, 1);
+  --track-fm6: hsla(260, 80%, 55%, 1);
+  --track-psg1: hsla(320, 100%, 40%, 1);
+  --track-psg2: hsla(320, 100%, 45%, 1);
+  --track-psg3: hsla(320, 100%, 50%, 1);
+  --track-noise: hsla(0, 0%, 25%, 1);
+  --track-pcm2: hsla(260, 80%, 60%, 1);
+  --track-pcm3: hsla(260, 80%, 65%, 1);
+  --track-fm3a: hsla(65, 100%, 30%, 1);
+  --track-fm3b: hsla(70, 100%, 35%, 1);
+  --track-fm3c: hsla(75, 100%, 40%, 1);
+  --track-fm3d: hsla(60, 100%, 25%, 1);
+}
+
+/* Monochrome */
+[data-theme="pro"] {
+  --bg-primary: #000000;
+  --bg-sidebar: #000000;
+  --bg-toolbar: #000000;
+  --bg-dialog: #111111;
+  --bg-hover: #1a1a1a;
+  --bg-active: #ffffff22;
+  --bg-preview-card: #ffffff22;
+  --text-primary: #ffffff;
+  --text-secondary: #ffffff;
+  --text-muted: #999999;
+  --accent: #999999;
+  --border: #222222;
+  --warning: #dfb21d;
+  --danger: #ff6161;
+  --shadow-color: rgba(0, 0, 0, 0.6);
+  --backdrop-color: rgba(0, 0, 0, 0.6);
+
+  --pk-white: #ffffff;
+  --pk-white-hover: #eeeeee;
+  --pk-black: #333333;
+  --pk-black-hover: #555555;
+  --pk-label-white: #555555;
+  --pk-label-black: #999999;
+
+  --fm-carrier: #ffffff;
+
+  --piano-roll-panel-bg: #000000;
+  --piano-roll-grid-bg: #000000;
+  --piano-roll-grid-line-beat: rgba(255, 255, 255, 0.1);
+  --piano-roll-grid-line-measure: rgba(255, 255, 255, 0.18);
+  --piano-roll-pitch-line-c: rgba(255, 255, 255, 0.12);
+  --piano-roll-pitch-line: rgba(255, 255, 255, 0.03);
+  --piano-roll-key-label-text: #ffffff44;
+  --piano-roll-white-key-overlay: #11111166;
+  --piano-roll-black-key-overlay: transparent;
+  --piano-roll-edit-cursor: #888888;
+  --piano-roll-edit-cursor-glow: #88888866;
+  --piano-roll-cursor: rgba(255, 255, 255, 0.7);
+  --piano-roll-cursor-glow: rgba(255, 255, 255, 0.4);
+  --piano-roll-empty-text: #444444;
+
+  --fm-slider-color: #222222dd;
+
+  --track-fm1: #ffffff;
+  --track-fm2: #eeeeee;
+  --track-fm3: #dddddd;
+  --track-fm4: #cccccc;
+  --track-fm5: #bbbbbb;
+  --track-fm6: #aaaaaa;
+  --track-psg1: #999999;
+  --track-psg2: #888888;
+  --track-psg3: #777777;
+  --track-noise: #666666;
+  --track-pcm2: #8b8b8b;
+  --track-pcm3: #6d6d6d;
+  --track-fm3a: #c3c3c3;
+  --track-fm3b: #a8a8a8;
+  --track-fm3c: #8d8d8d;
+  --track-fm3d: #737373;
+}

@@ -1,0 +1,86 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the cut short curve > is decoded, with its cursor and its handles 1`] = `
+{
+  "cursors": [
+    "{"ms":5,"releaseFromMs":-1,"releaseOriginMs":-1,"heldToMs":5,"sharesReference":false,"fade":1,"finished":false,"cursorOnAxis":true}",
+    "{"ms":100,"releaseFromMs":0.735,"releaseOriginMs":95,"heldToMs":95,"sharesReference":false,"fade":1,"finished":false,"cursorOnAxis":true}",
+    "{"ms":300,"releaseFromMs":0.168,"releaseOriginMs":150,"heldToMs":150,"sharesReference":false,"fade":0.639,"finished":false,"cursorOnAxis":false}",
+  ],
+  "curve": "{"spanMs":270.223,"peakOut":0,"sustainOut":32,"warning":""}",
+  "handles": [
+    "{"shown":true,"x":391.717,"y":13}",
+    "{"shown":true,"x":399.716,"y":13.128}",
+    "{"shown":true,"x":399.716,"y":69.67}",
+    "{"shown":true,"x":15.661,"y":107}",
+  ],
+}
+`;
+
+exports[`the ordinary curve > is decoded, with its cursor and its handles 1`] = `
+{
+  "cursors": [
+    "{"ms":5,"releaseFromMs":-1,"releaseOriginMs":-1,"heldToMs":5,"sharesReference":false,"fade":1,"finished":false,"cursorOnAxis":true}",
+    "{"ms":100,"releaseFromMs":31.088,"releaseOriginMs":95,"heldToMs":95,"sharesReference":false,"fade":1,"finished":false,"cursorOnAxis":true}",
+    "{"ms":300,"releaseFromMs":50.752,"releaseOriginMs":150,"heldToMs":150,"sharesReference":false,"fade":1,"finished":false,"cursorOnAxis":true}",
+  ],
+  "curve": "{"spanMs":4468.167,"peakOut":80,"sustainOut":208,"warning":""}",
+  "handles": [
+    "{"shown":true,"x":8,"y":17.82}",
+    "{"shown":true,"x":26.371,"y":30.332}",
+    "{"shown":true,"x":201.664,"y":70.181}",
+    "{"shown":true,"x":55.663,"y":107}",
+  ],
+}
+`;
+
+exports[`the silent curve > is decoded, with its cursor and its handles 1`] = `
+{
+  "cursors": [
+    "{"ms":5,"releaseFromMs":-1,"releaseOriginMs":-1,"heldToMs":5,"sharesReference":false,"fade":0.988,"finished":false,"cursorOnAxis":true}",
+    "{"ms":100,"releaseFromMs":11.517,"releaseOriginMs":95,"heldToMs":95,"sharesReference":false,"fade":0.959,"finished":false,"cursorOnAxis":true}",
+    "{"ms":300,"releaseFromMs":18.492,"releaseOriginMs":150,"heldToMs":150,"sharesReference":false,"fade":0.579,"finished":false,"cursorOnAxis":true}",
+  ],
+  "curve": "{"spanMs":4844.422,"peakOut":960,"sustainOut":960,"warning":""}",
+  "handles": [
+    "{"shown":true,"x":8,"y":103.842}",
+    "{"shown":true,"x":15.679,"y":106.086}",
+    "{"shown":true,"x":23.635,"y":106.921}",
+    "{"shown":true,"x":31.635,"y":107}",
+  ],
+}
+`;
+
+exports[`the steep curve > is decoded, with its cursor and its handles 1`] = `
+{
+  "cursors": [
+    "{"ms":5,"releaseFromMs":-1,"releaseOriginMs":-1,"heldToMs":5,"sharesReference":false,"fade":1,"finished":false,"cursorOnAxis":true}",
+    "{"ms":61.358,"releaseFromMs":7.096,"releaseOriginMs":56.358,"heldToMs":56.358,"sharesReference":false,"fade":0.984,"finished":false,"cursorOnAxis":true}",
+    "{"ms":206.358,"releaseFromMs":7.096,"releaseOriginMs":56.358,"heldToMs":56.358,"sharesReference":false,"fade":0.622,"finished":false,"cursorOnAxis":false}",
+  ],
+  "curve": "{"spanMs":69.612,"peakOut":0,"sustainOut":416,"warning":""}",
+  "handles": [
+    "{"shown":true,"x":8,"y":13}",
+    "{"shown":true,"x":21.936,"y":50.665}",
+    "{"shown":true,"x":213.522,"y":79.55}",
+    "{"shown":true,"x":46.383,"y":107}",
+  ],
+}
+`;
+
+exports[`the very long curve > is decoded, with its cursor and its handles 1`] = `
+{
+  "cursors": [
+    "{"ms":5,"releaseFromMs":-1,"releaseOriginMs":-1,"heldToMs":5,"sharesReference":false,"fade":1,"finished":false,"cursorOnAxis":true}",
+    "{"ms":100,"releaseFromMs":1.813,"releaseOriginMs":95,"heldToMs":95,"sharesReference":false,"fade":1,"finished":false,"cursorOnAxis":true}",
+    "{"ms":300,"releaseFromMs":2.862,"releaseOriginMs":150,"heldToMs":150,"sharesReference":false,"fade":1,"finished":false,"cursorOnAxis":true}",
+  ],
+  "curve": "{"spanMs":20000,"peakOut":0,"sustainOut":0,"warning":""}",
+  "handles": [
+    "{"shown":true,"x":8,"y":13}",
+    "{"shown":true,"x":16,"y":13}",
+    "{"shown":true,"x":205.001,"y":43.92}",
+    "{"shown":true,"x":17.279,"y":107}",
+  ],
+}
+`;

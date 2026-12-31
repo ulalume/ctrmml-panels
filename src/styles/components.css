@@ -1,0 +1,196 @@
+/* Shared by the panels, menus and dialogs. Their own rules come later and win. */
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+}
+
+.centered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+/* Takes the free room of a row */
+.spacer {
+  flex: 1;
+}
+
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.code-text {
+  font-family: var(--font-code);
+  font-size: var(--font-size-sm);
+}
+
+/* Something to pick from a list or menu */
+.item {
+  cursor: pointer;
+}
+
+.item:hover {
+  background: var(--bg-hover);
+}
+
+.item.active {
+  background: var(--bg-active);
+}
+
+.field {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.field:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.card,
+dialog {
+  background: var(--bg-dialog);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px var(--shadow-color);
+}
+
+/* Radio buttons as one segmented control */
+.segmented {
+  gap: 1px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.segmented label {
+  position: relative;
+  flex: 1;
+  padding: 4px 10px;
+  background: var(--bg-sidebar);
+  color: var(--text-muted);
+  text-align: center;
+  cursor: pointer;
+}
+
+.segmented label:has(:checked) {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+.segmented label:has(:focus-visible) {
+  text-decoration: underline;
+}
+
+.segmented:has(:disabled) {
+  opacity: 0.6;
+}
+
+.segmented label:has(:disabled) {
+  cursor: default;
+}
+
+.segmented input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* What a panel is there to do, below its content */
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 180px;
+  padding: 8px 20px;
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.action-btn:hover:not(:disabled) {
+  background: var(--bg-active);
+}
+
+.action-btn:disabled {
+  cursor: default;
+}
+
+/* The box of a waveform picture */
+.waveform {
+  flex: none;
+  height: 110px;
+  overflow: hidden;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+}
+
+.waveform svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.waveform path {
+  stroke: var(--text-secondary);
+}
+
+.note-card {
+  padding: 6px 8px;
+  background: var(--bg-preview-card);
+  border-radius: 3px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.note-link {
+  display: block;
+  margin-top: 2px;
+  color: var(--accent);
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+.note-link:hover {
+  text-decoration: underline;
+  opacity: 1;
+}
+
+.pane-icon-btn {
+  padding: 6px;
+  border: none;
+  border-radius: 3px;
+  background: none;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.pane-icon-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.pane-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pane-icon-btn .codicon {
+  display: block;
+}

@@ -1,0 +1,35 @@
+{
+  "name": "ctrmml-panels",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Panels that edit and show ctrmml songs",
+  "license": "MIT",
+  "repository": "github:ulalume/ctrmml-panels",
+  "type": "module",
+  "exports": {
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json",
+    "./*.css": "./src/*.css",
+    "./*": "./src/*.ts"
+  },
+  "files": [
+    "dist",
+    "licenses",
+    "src",
+    "!src/**/*.test.ts",
+    "!src/**/__snapshots__"
+  ],
+  "scripts": {
+    "build:wasm": "bash scripts/build-wasm.sh",
+    "typecheck": "tsc",
+    "test": "vitest run --dir src"
+  },
+  "config": {
+    "languageServer": "v0.12.1"
+  },
+  "devDependencies": {
+    "happy-dom": "^21.0.4",
+    "typescript": "~7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

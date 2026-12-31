@@ -1,0 +1,274 @@
+/* FM Visual Editor Panel */
+.fm-editor-container {
+  padding: 16px 0;
+  gap: 12px;
+}
+
+.fm-editor-empty {
+  height: 100%;
+  padding: 0 12px;
+}
+
+.fm-editor-container.is-read-only input[type="range"],
+.fm-editor-container.is-read-only input[type="checkbox"] {
+  cursor: default;
+}
+
+.fm-editor-container.is-read-only input[type="range"] {
+  opacity: 0.8;
+}
+
+.fm-editor-container.is-read-only input[type="range"]::-webkit-slider-thumb {
+  background: var(--text-muted);
+  cursor: default;
+}
+
+.fm-editor-container.is-read-only .fm-editor-am-toggle,
+.fm-editor-container.is-read-only .fm-editor-check-row {
+  cursor: default;
+}
+
+/* Algorithm section */
+.fm-editor-algorithm {
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.fm-editor-algorithm > div {
+  margin: 0 12px;
+}
+
+.fm-editor-alg-diagram {
+  height: 56px;
+}
+
+.fm-editor-alg-diagram svg {
+  width: 100%;
+  max-width: 220px;
+  height: 56px;
+  fill: none;
+  stroke-width: 1.5px;
+}
+
+.fm-editor-alg-diagram text {
+  fill: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+/* Operators grid */
+.fm-editor-operators {
+  display: grid;
+  gap: 8px;
+  margin-top: 3px;
+}
+.fm-editor-operator > div {
+  margin: 0 12px;
+}
+
+.fm-editor-operators.cols-1 {
+  grid-template-columns: 1fr;
+}
+.fm-editor-operators.cols-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Single operator */
+.fm-editor-operator {
+  padding: 6px 0;
+  gap: 6px;
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.fm-editor-op-header {
+  gap: 6px;
+}
+
+.fm-editor-op-label {
+  flex: 1;
+  font-size: var(--font-size-sm);
+}
+
+.fm-editor-am-toggle {
+  gap: 4px;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+/* FB spacer for OP2 alignment in 2-column layout */
+.fm-editor-fb-spacer {
+  display: none;
+}
+.fm-editor-operators.cols-2 .fm-editor-fb-spacer {
+  display: block;
+  height: 16px; /* match FB param-row height */
+}
+
+/* Envelope section: a row of its own */
+.fm-editor-envelope {
+  display: flex;
+  overflow: hidden;
+}
+
+.fm-editor-envelope-canvas {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 100%;
+  height: 140px;
+  /* A handle dragged by touch must not scroll the panel instead. */
+  touch-action: none;
+}
+
+.fm-editor-operator.carrier .fm-editor-op-label {
+  color: var(--fm-carrier);
+}
+
+/* Sliders and params: two columns while both fit, stacked below that */
+.fm-editor-op-body {
+  gap: 6px;
+  min-width: 0;
+}
+
+.fm-editor-op-params-col {
+  gap: 6px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@container (min-width: 330px) {
+  .fm-editor-op-body {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+/* Vertical slider group */
+.fm-editor-vsliders {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.fm-editor-vslider-col {
+  align-items: center;
+  gap: 1px;
+  width: 18px;
+}
+
+.fm-editor-vslider-col label {
+  font-size: var(--font-size-sm);
+  line-height: 1;
+}
+
+.fm-editor-vslider-col .fm-editor-vslider-value {
+  line-height: 1;
+}
+
+/* The handle on the graph and the slider set the same register. */
+.fm-editor-vslider-col.lit label,
+.fm-editor-vslider-col.lit .fm-editor-vslider-value {
+  color: var(--accent);
+}
+
+.fm-editor-vslider {
+  writing-mode: vertical-lr;
+  width: 100%;
+  height: 86px;
+  -webkit-appearance: none;
+  background: var(--fm-slider-color);
+  outline: none;
+  cursor: pointer;
+}
+
+.fm-editor-vslider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 6px;
+  background: var(--text-secondary);
+}
+.fm-editor-vslider-col.tl,
+.fm-editor-vslider-col.tl .fm-editor-vslider::-webkit-slider-thumb {
+  width: 28px;
+}
+
+.fm-editor-vslider::-webkit-slider-thumb:hover {
+  background: var(--accent);
+}
+
+/* Horizontal param rows */
+.fm-editor-params {
+  gap: 3px;
+}
+
+.fm-editor-param-row {
+  gap: 6px;
+}
+
+.fm-editor-param-row label {
+  font-size: var(--font-size-sm);
+  min-width: 22px;
+}
+
+.fm-editor-param-row input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  height: 16px;
+  -webkit-appearance: none;
+  background: var(--fm-slider-color);
+  outline: none;
+  cursor: pointer;
+}
+
+.fm-editor-param-row input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--text-secondary);
+}
+
+.fm-editor-param-row input:enabled::-webkit-slider-thumb:hover {
+  background: var(--accent);
+}
+
+.fm-editor-param-row .fm-editor-value {
+  min-width: 24px;
+  text-align: right;
+}
+
+/* Checkbox rows */
+.fm-editor-check-row {
+  gap: 6px;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+/* SSG section */
+.fm-editor-ssg {
+  gap: 3px;
+}
+
+.fm-editor-ssg-waveform {
+  display: block;
+  width: 100%;
+  height: 40px;
+  padding: 4px;
+  overflow: visible;
+  border: 1px solid var(--border);
+  background: var(--bg-primary);
+  fill: none;
+  stroke: var(--border);
+}
+
+.fm-editor-ssg-waveform * {
+  vector-effect: non-scaling-stroke;
+}
+
+.fm-editor-ssg-waveform polyline {
+  stroke: var(--text-secondary);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
