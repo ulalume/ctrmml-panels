@@ -56,6 +56,7 @@ target_link_options(ym2612_wasm PRIVATE
   "SHELL:-sMIN_SAFARI_VERSION=160200"
   "SHELL:-sMODULARIZE=1"
   "SHELL:-sEXPORT_NAME=createYm2612Module"
+  "SHELL:-sINCOMING_MODULE_JS_API=locateFile,printErr"
   "SHELL:-sSTRICT=1")
 
 # The artifacts, in ARTIFACT_DIR.

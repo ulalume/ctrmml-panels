@@ -5,17 +5,20 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { initLangCore } from './lang-core';
 
-const DIST = join(import.meta.dirname, '../../dist');
+export const DIST = join(import.meta.dirname, '../../dist');
 
 /** The factory `name` of the Emscripten module in `path`.js and `path`.wasm, for Node. */
-export function moduleFactory<T>(name: string, path: string): () => Promise<T> {
+export function moduleFactory<T>(
+  name: string,
+  path: string,
+): (options?: object) => Promise<T> {
   const wasm = readFileSync(`${path}.wasm`);
   const fetchWasm = async () =>
     new Response(wasm, { headers: { 'Content-Type': 'application/wasm' } });
   const js = readFileSync(`${path}.js`, 'utf8');
   const evaluate = new Function('fetch', 'require', '__dirname', `${js}\nreturn ${name};`);
   const factory = evaluate(fetchWasm, createRequire(import.meta.url), dirname(path));
-  return () => factory({ printErr: () => {} });
+  return (options) => factory({ printErr: () => {}, ...options });
 }
 
 /** Publish a factory as the global its lazy loader looks for. */
